@@ -62,9 +62,6 @@ Run the Streamlit app:
 streamlit run app.py
 ```
 
-## 📸 Screenshots
-
-Add screenshots of your application here after deployment.
 
 ## 📁 Project Structure
 
