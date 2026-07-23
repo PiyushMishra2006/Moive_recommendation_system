@@ -11,5 +11,3 @@ if st.button("Recommend"):
         with cols[i]:
             st.image(posters[i])
             st.write(movies_title[i])
-
-# API Key - 9a6702d7ba92200dd1388ffe1d4cd75e
