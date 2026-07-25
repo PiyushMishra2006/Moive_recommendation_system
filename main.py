@@ -4,9 +4,12 @@ from nltk.stem import PorterStemmer
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import requests
+from dotenv import load_dotenv
+import os
 
 ps = PorterStemmer()
-
+load_dotenv()
+API_KEY = os.getenv("TMDB_API_KEY")
 # Helper Functions
 def extract_names(text):
     return [item["name"] for item in ast.literal_eval(text)]
@@ -76,15 +79,31 @@ def create_similarity_matrix(data):
     return similarity
 
 #Fetch Poster
+session = requests.Session()
 def fetch_poster(movie_id):
-    api_key = "ENTER_YOUR_API_KEY"
+    api_key = API_KEY
+
     url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key={api_key}"
-    response = requests.get(url)
-    if response.status_code == 200 :
-        data = response.json()
-        poster_path = data.get("poster_path")
-        if poster_path :
-            return f"https://image.tmdb.org/t/p/w500{poster_path}"
+
+    try:
+        response = session.get(
+            url,
+            timeout=10,
+            headers={
+                "User-Agent": "Mozilla/5.0"
+            }
+        )
+
+        if response.status_code == 200:
+            data = response.json()
+            poster_path = data.get("poster_path")
+
+            if poster_path:
+                return f"https://image.tmdb.org/t/p/w500{poster_path}"
+
+    except requests.exceptions.RequestException as e:
+        print("Request failed:", e)
+
     return None
 
 # Recommendation Function
@@ -99,7 +118,6 @@ def recommend(movie_name, movies_df, similarity):
     movies_name = []
     movies_poster = []
     for i in distances:
-
         movies_name.append(movies_df.iloc[i[0]]["title"])
         movies_poster.append(fetch_poster(movies_df.iloc[i[0]]["movie_id"]))
     return movies_name, movies_poster

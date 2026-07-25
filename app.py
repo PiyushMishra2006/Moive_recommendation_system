@@ -9,5 +9,9 @@ if st.button("Recommend"):
     cols = st.columns(5)
     for i in range(5):
         with cols[i]:
-            st.image(posters[i])
+            if posters[i] is not None:
+                st.image(posters[i])
+            else:
+                st.write("No poster available")
             st.write(movies_title[i])
+
