@@ -1,6 +1,5 @@
 import streamlit as st
 from main import recommend,create_objects
-
 movies_df,similarity = create_objects()
 st.title("Movie Recommendation System")
 selected_movie_name = st.selectbox("Select Movie to recommend",movies_df['title'])
