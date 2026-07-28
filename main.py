@@ -9,7 +9,7 @@ import os
 
 ps = PorterStemmer()
 load_dotenv()
-API_KEY = os.getenv("TMDB_API_KEY")
+API_KEY = st.secrets.get("TMDB_API_KEY")
 # Helper Functions
 def extract_names(text):
     return [item["name"] for item in ast.literal_eval(text)]
