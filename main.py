@@ -1,5 +1,5 @@
 import ast
-import streamlit
+import streamlit as st
 import pandas as pd
 from nltk.stem import PorterStemmer
 from sklearn.feature_extraction.text import CountVectorizer
